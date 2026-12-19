@@ -1,0 +1,25 @@
+// Short descriptions of the work, based on the linked papers.
+const paperSummaries = [
+  ["SurfXR:", "SurfXR explores using hand gestures to interact with virtual surfaces in XR. The work focuses on hand-based input for virtual surface interactions."],
+  ["HandDreamer:", "HandDreamer generates articulated 3D hand models from text prompts without training a new model for each prompt. It combines a hand-shape prior with corrective guidance to keep the geometry consistent across views."],
+  ["XPose:", "XPose estimates 3D hand pose from a single RGB image captured in extremely low light. Its training uses paired well-lit, multi-view images and introduces the LLHands dataset with around 120,000 images."],
+  ["EgoBlur:", "EgoBlur introduces an egocentric dataset of hands captured with real motion blur. The work also presents a hand-pose estimator designed to remain stable and fast under blur."],
+  ["R2SFD:", "R2SFD uses a dictionary of semantic features from reflection-free images to guide reflection removal. The model retrieves useful features to help recover the underlying scene from a single image."],
+  ["Fast Single Image Reflection Removal", "This work extends a multi-stage scale-space network to handle both strong and weak transmitted reflections. It aims to restore high-resolution images with low computational cost."],
+  ["Burst Reflection Removal", "The method uses small movements across a burst of images to distinguish reflections from the scene behind the glass. A motion aggregation cue guides the final restoration."],
+  ["Deep Unsupervised Reflection Removal", "The paper uses a diffusion model trained on reflection-free images to remove reflections without paired training examples. Adjusting the diffusion process provides control over the strength and cost of restoration."],
+  ["Content Preserving Scale Space Network", "The network combines a noisy image and a blurry image to recover a cleaner, sharper result. A scale-space design concentrates computation at lower resolution to make restoration more efficient."],
+  ["Reference Guided Reflection Removal", "The method uses visual cues from a related reference image to guide reflection removal. A multi-stage network combines reference and input features to reconstruct the scene."],
+  ["V-DESIRR:", "V-DESIRR removes reflections using a lightweight network that processes an image from coarse to fine scales. Shared components across scales help it handle high-resolution images efficiently."],
+  ["Fast Multi-Stage Motion-Compensated", "This work addresses motion between differently exposed frames when combining them into an HDR image. Its multi-stage approach compensates for motion to reduce ghosting in the result."],
+  ["Deep Multi-Stage Learning for HDR", "The method separates exposure alignment from HDR merging to handle large moving objects. The two stages help reconstruct plausible detail in regions that are occluded across frames."],
+  ["PHAF:", "PHAF creates a personalized, textured 3D hand avatar from two images of the palm and back of the hand. It aligns the images to a hand mesh and fills missing texture so the avatar can be rendered from new viewpoints."],
+  ["Self-Attention Decomposition", "This paper extracts semantic editing directions from the self-attention weights of a pretrained diffusion model. The approach enables targeted image edits without additional training or fine-tuning."],
+  ["Posture Guided Human Action Recognition", "The work uses a multi-stage model to recognize fitness actions in both upright and non-upright poses. Posture information helps the model distinguish actions that can be difficult to recognize from a single view."],
+  ["Attention Guided Complementary Feature", "The method combines complementary information from noisy and blurry images to recover a latent sharp image. Attention guides how features from the two inputs are integrated."],
+  ["NTIRE 2021 Challenge", "This report describes the NTIRE 2021 HDR imaging challenge, its datasets and the participating methods. It compares results for single-frame and multi-frame HDR reconstruction."],
+  ["Spatially Variant Laplacian Pyramids", "The method adapts the number of pyramid blending levels to local intensity variation across exposures. This helps reduce halos and preserve detail when combining images with large brightness differences."],
+  ["Asymmetric Wide Tele Camera Fusion", "This work combines wide and telephoto camera images to improve digital zoom. It addresses differences in field of view and brightness to support smoother transitions between cameras."],
+  ["Design of Command and Data Management", "The paper describes the command and data management system for the IIT Madras nanosatellite. The design handles ground commands, stores timestamped payload data and sends telemetry during ground-station visibility."],
+  ["Design of Flight Computer Module", "The paper describes the flight computer developed for IITMSAT. The module supports attitude control, beacon transmission and onboard power management."]
+];
