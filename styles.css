@@ -40,6 +40,8 @@ a:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid 
 .hero-aside .aside-label { color: var(--violet); font: 600 11px Consolas, monospace; letter-spacing: .12em; margin-bottom: 9px; }
 .hero-aside strong { color: var(--text); font-size: 23px; letter-spacing: -.04em; }
 .hero-aside .aside-location { margin-top: 9px; color: var(--faint); }
+.aside-email { color: var(--accent); font-size: 13px; overflow-wrap: anywhere; }
+.aside-email:hover { text-decoration: underline; }
 .eyebrow, .visual-top, .visual-bottom, .card-number, .filters label, .filters span, .timeline > div > span { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px #c8f77d75; flex: none; }
