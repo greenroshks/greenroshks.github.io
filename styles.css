@@ -46,7 +46,7 @@ a:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid 
 .eyebrow-line { width: 20px; height: 1px; background: var(--faint); }
 h1, h2, h3, p { margin: 0; }
 .hero h1 { font-size: clamp(48px, 8.4vw, 132px); letter-spacing: -.075em; line-height: .99; margin: 26px 0 22px; font-weight: 760; }
-.hero h1 span { color: var(--violet); white-space: nowrap; }
+.hero h1 { color: #fff; }
 .hero-lead { font-size: clamp(23px, 2.4vw, 39px); font-weight: 590; letter-spacing: -.045em; line-height: 1.17; max-width: 800px; }
 .hero-description { margin-top: 18px; color: var(--muted); line-height: 1.7; font-size: clamp(15px, 1.22vw, 19px); max-width: 720px; }
 .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 29px; flex-wrap: wrap; }

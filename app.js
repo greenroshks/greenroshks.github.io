@@ -72,12 +72,16 @@ function renderRecords(items, listId, searchId, countId, kind) {
       const content = document.createElement("div");
       const title = document.createElement("h2");
       title.textContent = item.title;
-      const authors = document.createElement("p");
-      authors.textContent = item.authors;
       const venue = document.createElement("p");
       venue.className = "venue";
       venue.textContent = item.venue || `${item.number} · ${item.status || "Granted"}`;
-      content.append(title, authors, venue);
+      content.append(title);
+      if (kind === "paper") {
+        const authors = document.createElement("p");
+        authors.textContent = item.authors;
+        content.append(authors);
+      }
+      content.append(venue);
       if (kind === "paper") {
         const summary = paperSummaries.find(([prefix]) => item.title.startsWith(prefix));
         if (summary) {

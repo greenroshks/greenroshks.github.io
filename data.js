@@ -3,7 +3,7 @@ const publications = [
   {
     title: "HandDreamer: Zero-Shot Text to 3D Hand Model Generation using Corrective Hand Shape Guidance",
     authors: "Green Rosh K S, Prateek Kukreja, Vishakha SR, B H Pawan Prasad",
-    venue: "CVPR", year: 2026, url: "https://arxiv.org/abs/2604.04425",
+    venue: "CVPR", year: 2026, url: "https://openaccess.thecvf.com/content/CVPR2026/papers/Rosh_HandDreamer_Zero-Shot_Text_to_3D_Hand_Model_Generation_using_Corrective_CVPR_2026_paper.pdf",
     project: "https://github.com/SamsungLabs/HandDreamer"
   },
   {
@@ -98,7 +98,7 @@ publications.push(
   {
     title: "Spatially Variant Laplacian Pyramids for Multi-Frame Exposure Fusion",
     authors: "Anmol Biswas, Green Rosh K S, Sachin Deepak Lomte",
-    venue: "CVIP / arXiv", year: 2020, url: "https://arxiv.org/abs/2002.01425"
+    venue: "CVIP", year: 2020, url: "https://arxiv.org/abs/2002.01425"
   },
   {
     title: "Asymmetric Wide Tele Camera Fusion for High Fidelity Digital Zoom",
@@ -121,22 +121,18 @@ publications.sort((a, b) => b.year - a.year);
 const patents = [
   {
     title: "Methods and Systems for Denoising Media Using Contextual Information of the Media",
-    authors: "Green Rosh K S, B H Pawan Prasad, Nikhil Krishnan et al.",
     number: "US 12,249,047 B2", year: 2025, url: "https://patents.google.com/patent/US12249047B2/en"
   },
   {
     title: "Method and Electronic Device for Removing Artifact in High Resolution Image",
-    authors: "B H Pawan Prasad, Saikat Das, Green Rosh K S et al.",
     number: "US 12,327,340 B2", year: 2025, url: "https://patents.google.com/patent/US12327340B2/en"
   },
   {
     title: "Apparatus and Methods for Generating High Dynamic Range Media, Based on Multi-Stage Compensation of Motion",
-    authors: "Mandakinee Patel, Green Rosh K S, Anmol Biswas, B H Pawan Prasad",
     number: "EP 3,834,170 B1", year: 2024, url: "https://patents.google.com/patent/EP3834170B1/en"
   },
   {
     title: "Apparatus and Methods for Generating High Dynamic Range Media, Based on Multi-Stage Compensation of Motion",
-    authors: "Mandakinee Patel, Green Rosh K S, Anmol Biswas, B H Pawan Prasad",
     number: "US 11,563,898 B2", year: 2023, url: "https://patents.google.com/patent/US11563898B2/en"
   }
 ];
@@ -145,7 +141,7 @@ const patents = [
 // separately because publication does not imply a patent has been granted.
 function addPatent(title, number, year, status, id) {
   patents.push({
-    title, number, year, status, authors: "Green Rosh K S et al.",
+    title, number, year, status,
     url: `https://patents.google.com/patent/${id}/en`
   });
 }
