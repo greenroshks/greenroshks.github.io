@@ -154,6 +154,8 @@ h2 { font-size: clamp(29px, 3.2vw, 50px); letter-spacing: -.055em; line-height: 
 .project-card h3 { margin-top: 10px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 18px; }
 .paper-summary { margin-top: 13px; }
+.paper-group { margin-top: 38px; scroll-margin-top: 20px; }
+.paper-group > h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 40px); color: var(--violet); }
 .paper-summary summary { display: inline-block; cursor: pointer; color: var(--violet); font: 600 12px Consolas, monospace; border: 1px solid #504567; border-radius: 7px; padding: 6px 9px; }
 .paper-summary summary::after { content: " ▾"; }
 .paper-summary[open] summary::after { content: " ▴"; }

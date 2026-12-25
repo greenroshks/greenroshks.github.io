@@ -13,6 +13,8 @@ function showView() {
     `${active[0].toUpperCase() + active.slice(1)} — Green Rosh K S`;
   if (active === "projects" && projectAreas.includes(area)) {
     document.getElementById(`project-${area}`).scrollIntoView({ behavior: "instant" });
+  } else if (active === "publications" && ["xr", "generative", "imaging"].includes(area)) {
+    document.getElementById(`publication-${area}`).scrollIntoView({ behavior: "instant" });
   } else {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -116,10 +118,84 @@ function renderRecords(items, listId, searchId, countId, kind) {
   render();
 }
 
+function publicationArea(item) {
+  if (/HandDreamer|PHAF:|Self-Attention Decomposition/.test(item.title)) return "generative";
+  if (/XPose:|EgoBlur:|SurfXR:|Posture Guided Human Action Recognition/.test(item.title)) return "xr";
+  return "imaging";
+}
+
+function renderPublications() {
+  const search = document.getElementById("paper-search");
+  const count = document.getElementById("paper-count");
+  const groups = {
+    xr: document.getElementById("paper-list-xr"),
+    generative: document.getElementById("paper-list-generative"),
+    imaging: document.getElementById("paper-list-imaging")
+  };
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const matches = publications.filter(item =>
+      [item.title, item.authors, item.venue, item.year].filter(Boolean).join(" ").toLowerCase().includes(query));
+    count.textContent = `${matches.length} / ${publications.length} papers`;
+    Object.values(groups).forEach(list => list.replaceChildren());
+    for (const item of matches) {
+      const target = groups[publicationArea(item)];
+      const card = document.createElement("article");
+      card.className = "record";
+      const year = document.createElement("span");
+      year.className = "record-year";
+      year.textContent = item.year;
+      const content = document.createElement("div");
+      const title = document.createElement("h2");
+      title.textContent = item.title;
+      const authors = document.createElement("p");
+      authors.textContent = item.authors;
+      const venue = document.createElement("p");
+      venue.className = "venue";
+      venue.textContent = item.venue;
+      content.append(title, authors, venue);
+      const summary = paperSummaries.find(([prefix]) => item.title.startsWith(prefix));
+      if (summary) {
+        const details = document.createElement("details");
+        details.className = "paper-summary";
+        const label = document.createElement("summary");
+        label.textContent = "TL;DR";
+        const text = document.createElement("p");
+        text.textContent = summary[1];
+        details.append(label, text);
+        content.append(details);
+      }
+      const links = document.createElement("div");
+      links.className = "record-links";
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.linkLabel || "View paper ↗";
+      links.append(link);
+      if (item.project) {
+        const code = document.createElement("a");
+        code.href = item.project;
+        code.target = "_blank";
+        code.rel = "noopener noreferrer";
+        code.textContent = "Code ↗";
+        links.append(code);
+      }
+      card.append(year, content, links);
+      target.append(card);
+    }
+    for (const [area, list] of Object.entries(groups)) {
+      document.getElementById(`publication-${area}`).hidden = !list.children.length;
+    }
+  }
+  search.addEventListener("input", render);
+  render();
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
 renderRecognitions("recognition-highlights");
 renderRecognitions("recognition-list");
-renderRecords(publications, "paper-list", "paper-search", "paper-count", "paper");
+renderPublications();
 renderRecords(patents, "patent-list", "patent-search", "patent-count", "patent");
 window.addEventListener("hashchange", showView);
 showView();
