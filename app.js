@@ -1,5 +1,6 @@
 const views = ["intro", "projects", "publications", "patents", "recognitions", "contact"];
 const projectAreas = ["xr", "generative", "imaging"];
+const publicationAreas = ["hand-tracking", "text-to-3d", "reflection-removal", "low-light-imaging", "hdr", "other"];
 
 function showView() {
   const [route, area] = location.hash.slice(1).split("/");
@@ -13,7 +14,7 @@ function showView() {
     `${active[0].toUpperCase() + active.slice(1)} — Green Rosh K S`;
   if (active === "projects" && projectAreas.includes(area)) {
     document.getElementById(`project-${area}`).scrollIntoView({ behavior: "instant" });
-  } else if (active === "publications" && ["xr", "generative", "imaging"].includes(area)) {
+  } else if (active === "publications" && publicationAreas.includes(area)) {
     document.getElementById(`publication-${area}`).scrollIntoView({ behavior: "instant" });
   } else {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -119,18 +120,24 @@ function renderRecords(items, listId, searchId, countId, kind) {
 }
 
 function publicationArea(item) {
-  if (/HandDreamer|PHAF:|Self-Attention Decomposition/.test(item.title)) return "generative";
-  if (/XPose:|EgoBlur:|SurfXR:|Posture Guided Human Action Recognition/.test(item.title)) return "xr";
-  return "imaging";
+  if (/XPose:|EgoBlur:|SurfXR:|Posture Guided Human Action Recognition/.test(item.title)) return "hand-tracking";
+  if (/HandDreamer|PHAF:|Self-Attention Decomposition/.test(item.title)) return "text-to-3d";
+  if (/Reflection Removal|V-DESIRR/.test(item.title)) return "reflection-removal";
+  if (/Fast Multi-Stage Motion-Compensated|Deep Multi-Stage Learning for HDR|NTIRE 2021 Challenge|Spatially Variant Laplacian/.test(item.title)) return "hdr";
+  if (/IITMSAT/.test(item.title)) return "other";
+  return "low-light-imaging";
 }
 
 function renderPublications() {
   const search = document.getElementById("paper-search");
   const count = document.getElementById("paper-count");
   const groups = {
-    xr: document.getElementById("paper-list-xr"),
-    generative: document.getElementById("paper-list-generative"),
-    imaging: document.getElementById("paper-list-imaging")
+    "hand-tracking": document.getElementById("paper-list-hand-tracking"),
+    "text-to-3d": document.getElementById("paper-list-text-to-3d"),
+    "reflection-removal": document.getElementById("paper-list-reflection-removal"),
+    "low-light-imaging": document.getElementById("paper-list-low-light-imaging"),
+    hdr: document.getElementById("paper-list-hdr"),
+    other: document.getElementById("paper-list-other")
   };
   function render() {
     const query = search.value.trim().toLowerCase();

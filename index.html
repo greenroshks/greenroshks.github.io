@@ -94,7 +94,7 @@
             <article class="project-card"><span class="project-tag">HAND TRACKING · XR</span><h3>Hand Tracking for XR</h3>
               <p>Developed real-time 3D hand pose and gesture tracking for immersive devices, combining multi-view triangulation, inverse kinematics and neural inference. Built a capture rig with over 60 cameras and automated annotation to improve data throughput fivefold.</p>
               <p>XPose extends hand pose estimation to extreme low light, while EgoBlur explores robustness under motion blur.</p>
-              <div class="project-links"><a href="#publications/xr">See related papers ↗</a></div>
+              <div class="project-links"><a href="#publications/hand-tracking">View papers ↗</a></div>
             </article>
           </div>
         </section>
@@ -103,7 +103,7 @@
           <div class="project-grid">
             <article class="project-card"><span class="project-tag">DIFFUSION · 3D</span><h3>Text-to-3D</h3>
               <p>Led work on diffusion-based generation of articulated 3D hand models from text. HandDreamer uses a hand-shape prior and corrective guidance to improve geometric consistency across views.</p>
-              <div class="project-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Rosh_HandDreamer_Zero-Shot_Text_to_3D_Hand_Model_Generation_using_Corrective_CVPR_2026_paper.pdf" target="_blank" rel="noopener noreferrer">Read HandDreamer ↗</a><a href="https://github.com/SamsungLabs/HandDreamer" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="#publications/generative">See related papers ↗</a></div>
+              <div class="project-links"><a href="#publications/text-to-3d">View papers ↗</a></div>
             </article>
           </div>
         </section>
@@ -112,15 +112,15 @@
           <div class="project-grid">
             <article class="project-card"><span class="project-tag">IMAGE RESTORATION</span><h3>Reflection Removal</h3>
               <p>Developed supervised and unsupervised methods to separate reflections from scenes photographed through glass. Work spans fast multi-scale networks, semantic guidance and diffusion-based restoration.</p>
-              <div class="project-links"><a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Prasad_V-DESIRR_Very_Fast_Deep_Embedded_Single_Image_Reflection_Removal_ICCV_2021_paper.pdf" target="_blank" rel="noopener noreferrer">Read V-DESIRR ↗</a><a href="#publications/imaging">See related papers ↗</a></div>
+              <div class="project-links"><a href="#publications/reflection-removal">View papers ↗</a></div>
             </article>
             <article class="project-card"><span class="project-tag">CAMERA PIPELINES</span><h3>Low Light Imaging</h3>
               <p>Worked on end-to-end enhancement of raw Bayer images for low-light smartphone photography, including night-mode imaging for the Galaxy S10. Related research combines noisy and blurry observations to recover sharper detail.</p>
-              <div class="project-links"><a href="https://ieeexplore.ieee.org/document/9746495" target="_blank" rel="noopener noreferrer">Read restoration paper ↗</a><a href="#publications/imaging">See related papers ↗</a></div>
+              <div class="project-links"><a href="#publications/low-light-imaging">View papers ↗</a></div>
             </article>
             <article class="project-card"><span class="project-tag">MULTI-FRAME HDR</span><h3>HDR</h3>
               <p>Built multi-frame high dynamic range methods for smartphone cameras. Motion compensation and staged merging help reduce ghosting when objects move between exposures.</p>
-              <div class="project-links"><a href="https://doi.org/10.1109/ICIP.2019.8803582" target="_blank" rel="noopener noreferrer">Read HDR paper ↗</a><a href="#publications/imaging">See related papers ↗</a></div>
+              <div class="project-links"><a href="#publications/hdr">View papers ↗</a></div>
             </article>
           </div>
         </section>
@@ -130,17 +130,29 @@
         <h1 id="publications-title">Publications</h1>
         <p class="listing-description">Papers across 3D vision, XR perception and computational imaging.</p>
         <div class="filters"><label for="paper-search">Search publications</label><input id="paper-search" type="search" placeholder="Search title, venue or year…"><span id="paper-count" aria-live="polite"></span></div>
-        <section class="paper-group" id="publication-xr" aria-labelledby="publication-xr-title">
-          <h2 id="publication-xr-title">XR Perception</h2>
-          <div id="paper-list-xr" class="record-list"></div>
+        <section class="paper-group" id="publication-hand-tracking" aria-labelledby="publication-hand-tracking-title">
+          <h2 id="publication-hand-tracking-title">Hand Tracking</h2>
+          <div id="paper-list-hand-tracking" class="record-list"></div>
         </section>
-        <section class="paper-group" id="publication-generative" aria-labelledby="publication-generative-title">
-          <h2 id="publication-generative-title">Generative 3D</h2>
-          <div id="paper-list-generative" class="record-list"></div>
+        <section class="paper-group" id="publication-text-to-3d" aria-labelledby="publication-text-to-3d-title">
+          <h2 id="publication-text-to-3d-title">Text to 3D</h2>
+          <div id="paper-list-text-to-3d" class="record-list"></div>
         </section>
-        <section class="paper-group" id="publication-imaging" aria-labelledby="publication-imaging-title">
-          <h2 id="publication-imaging-title">Computational Imaging</h2>
-          <div id="paper-list-imaging" class="record-list"></div>
+        <section class="paper-group" id="publication-reflection-removal" aria-labelledby="publication-reflection-removal-title">
+          <h2 id="publication-reflection-removal-title">Reflection Removal</h2>
+          <div id="paper-list-reflection-removal" class="record-list"></div>
+        </section>
+        <section class="paper-group" id="publication-low-light-imaging" aria-labelledby="publication-low-light-imaging-title">
+          <h2 id="publication-low-light-imaging-title">Low Light Imaging</h2>
+          <div id="paper-list-low-light-imaging" class="record-list"></div>
+        </section>
+        <section class="paper-group" id="publication-hdr" aria-labelledby="publication-hdr-title">
+          <h2 id="publication-hdr-title">HDR</h2>
+          <div id="paper-list-hdr" class="record-list"></div>
+        </section>
+        <section class="paper-group" id="publication-other" aria-labelledby="publication-other-title">
+          <h2 id="publication-other-title">Other Publications</h2>
+          <div id="paper-list-other" class="record-list"></div>
         </section>
       </section>
       <section id="patents" class="view listing" hidden aria-labelledby="patents-title">
