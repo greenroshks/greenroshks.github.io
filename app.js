@@ -1,6 +1,6 @@
 const views = ["intro", "projects", "publications", "patents", "recognitions", "contact"];
 const projectAreas = ["xr", "generative", "imaging"];
-const publicationAreas = ["hand-tracking", "text-to-3d", "reflection-removal", "low-light-imaging", "hdr", "other"];
+const publicationAreas = ["generative", "xr", "imaging"];
 
 function showView() {
   const [route, area] = location.hash.slice(1).split("/");
@@ -120,24 +120,18 @@ function renderRecords(items, listId, searchId, countId, kind) {
 }
 
 function publicationArea(item) {
-  if (/XPose:|EgoBlur:|SurfXR:|Posture Guided Human Action Recognition/.test(item.title)) return "hand-tracking";
-  if (/HandDreamer|PHAF:|Self-Attention Decomposition/.test(item.title)) return "text-to-3d";
-  if (/Reflection Removal|V-DESIRR/.test(item.title)) return "reflection-removal";
-  if (/Fast Multi-Stage Motion-Compensated|Deep Multi-Stage Learning for HDR|NTIRE 2021 Challenge|Spatially Variant Laplacian/.test(item.title)) return "hdr";
-  if (/IITMSAT/.test(item.title)) return "other";
-  return "low-light-imaging";
+  if (/XPose:|EgoBlur:|SurfXR:|Posture Guided Human Action Recognition/.test(item.title)) return "xr";
+  if (/HandDreamer|PHAF:|Self-Attention Decomposition/.test(item.title)) return "generative";
+  return "imaging";
 }
 
 function renderPublications() {
   const search = document.getElementById("paper-search");
   const count = document.getElementById("paper-count");
   const groups = {
-    "hand-tracking": document.getElementById("paper-list-hand-tracking"),
-    "text-to-3d": document.getElementById("paper-list-text-to-3d"),
-    "reflection-removal": document.getElementById("paper-list-reflection-removal"),
-    "low-light-imaging": document.getElementById("paper-list-low-light-imaging"),
-    hdr: document.getElementById("paper-list-hdr"),
-    other: document.getElementById("paper-list-other")
+    generative: document.getElementById("paper-list-generative"),
+    xr: document.getElementById("paper-list-xr"),
+    imaging: document.getElementById("paper-list-imaging")
   };
   function render() {
     const query = search.value.trim().toLowerCase();
